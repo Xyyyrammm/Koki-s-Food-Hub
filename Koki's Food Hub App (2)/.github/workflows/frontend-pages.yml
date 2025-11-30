@@ -1,0 +1,43 @@
+name: Deploy Frontend to GitHub Pages
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+
+      - name: Install dependencies
+        working-directory: "Koki's Food Hub App (2)"
+        run: |
+          npm ci
+
+      - name: Build
+        working-directory: "Koki's Food Hub App (2)"
+        env:
+          # Optional: set BACKEND_URL as a repository secret (e.g. https://api.example.com)
+          VITE_API_BASE: ${{ secrets.BACKEND_URL }}
+        run: |
+          npm run build
+
+      - name: Upload build to Pages
+        uses: actions/upload-pages-artifact@v1
+        with:
+          path: "Koki's Food Hub App (2)/build"
+
+  deploy-pages:
+    needs: build-deploy
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy to GitHub Pages
+        uses: actions/deploy-pages@v1

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Koki's Food Hub</title>
+</head>
+<body>
+    <h1>Inventory Form</h1>
+    <form id="dataForm">
+        <input type="text" name="item" placeholder="Item name" required>
+        <input type="number" name="quantity" placeholder="Quantity" required>
+        <button type="submit">Save</button>
+    </form>
+
+    <script>
+    const form = document.getElementById('dataForm');
+    form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const data = {
+            item: form.item.value,
+            quantity: form.quantity.value
+        };
+        await fetch('/save', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+        });
+        alert('Data saved!');
+        form.reset();
+    });
+    </script>
+</body>
+</html>

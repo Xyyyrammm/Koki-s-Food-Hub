@@ -1,0 +1,46 @@
+﻿=== SMOKE TEST 12/01/2025 03:12:27 ===
+ADMIN_AUTH_OK
+{
+    "success":  true,
+    "token":  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJrb2tpc19mb29kX2h1Yl9hcGkiLCJpYXQiOjE3NjQ1Mjk5NDcsImV4cCI6MTc2NDUzMzU0Nywic3ViIjoiNjkyODM5NDM4MWJhOCIsInVzZXJuYW1lIjoiYWRtaW4iLCJyb2xlIjoiYWRtaW4ifQ.xfnTvkujCUJl95Dk5_J4eWsbZ0WjgBwYXTfFifk4KJk"
+}
+REGISTER_FAIL: The remote server returned an error: (409) Conflict.
+USER_AUTH_OK
+{
+    "success":  true,
+    "token":  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJrb2tpc19mb29kX2h1Yl9hcGkiLCJpYXQiOjE3NjQ1Mjk5NDgsImV4cCI6MTc2NDUzMzU0OCwic3ViIjoiNjkyYzk2YzA5MzM4MyIsInVzZXJuYW1lIjoic21va2V0ZXN0QGV4YW1wbGUuY29tIiwicm9sZSI6InVzZXIifQ.oJDKLx-8gIYdXMAiizCOnU9Gatna7-QNSzaDqlE3eXE"
+}
+USER_TOKEN_LEN: 259
+ME_OK
+{
+    "success":  true,
+    "data":  {
+                 "iss":  "kokis_food_hub_api",
+                 "iat":  1764529948,
+                 "exp":  1764533548,
+                 "sub":  "692c96c093383",
+                 "username":  "smoketest@example.com",
+                 "role":  "user"
+             }
+}
+ORDER_OK
+{
+    "success":  true,
+    "data":  {
+                 "id":  "7dde29e7-5867-4b38-be47-79df95b15621",
+                 "items":  [
+                               {
+                                   "price":  2.5,
+                                   "name":  "Test Item",
+                                   "id":  "item-1",
+                                   "qty":  1
+                               }
+                           ],
+                 "subtotal":  2.5,
+                 "tax":  0.25,
+                 "total":  2.75,
+                 "payment_method":  "cash",
+                 "created_at":  "2025-11-30 19:12:28"
+             }
+}
+=== END ===
